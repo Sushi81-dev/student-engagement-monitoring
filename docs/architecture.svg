@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a4f6a"/>
+    </marker>
+    <style>
+      .t { font-size: 20px; fill: #2b1d24; font-weight: 600; text-anchor: middle; }
+      .s { font-size: 15px; fill: #4a3540; text-anchor: middle; }
+      .band { font-size: 18px; fill: #8a4f6a; font-weight: 700; letter-spacing: 2px; }
+      .ln { stroke: #8a4f6a; stroke-width: 2.5; fill: none; marker-end: url(#ar); }
+      .pink { fill: #ffd6e7; stroke: #e89bbb; stroke-width: 2; }
+      .yel { fill: #fff1b8; stroke: #e6c65c; stroke-width: 2; }
+      .peach { fill: #ffe3d3; stroke: #f0b08c; stroke-width: 2; }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#fffaf5"/>
+  <text x="800" y="48" class="t" style="font-size:28px">Real-time Student Engagement Monitoring — System Architecture</text>
+
+  <!-- OFFLINE band -->
+  <rect x="30" y="80" width="1540" height="190" rx="22" fill="#fff6fa" stroke="#f3c4d8" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="55" y="112" class="band">OFFLINE · MODEL TRAINING</text>
+
+  <rect x="70" y="140" width="290" height="100" rx="16" class="yel"/>
+  <text x="215" y="182" class="t">Facial expression dataset</text>
+  <text x="215" y="208" class="s">7 emotions · 48×48 grayscale</text>
+
+  <rect x="430" y="140" width="250" height="100" rx="16" class="yel"/>
+  <text x="555" y="182" class="t">Preprocessing</text>
+  <text x="555" y="208" class="s">resize · normalise · split</text>
+
+  <rect x="750" y="140" width="330" height="100" rx="16" class="pink"/>
+  <text x="915" y="182" class="t">Train CNN</text>
+  <text x="915" y="208" class="s">8 conv layers · ≈5.9M params · Adam</text>
+
+  <rect x="1150" y="140" width="250" height="100" rx="16" class="pink"/>
+  <text x="1275" y="182" class="t">Trained emotion</text>
+  <text x="1275" y="208" class="t">model</text>
+
+  <path d="M360,190 L428,190" class="ln"/>
+  <path d="M680,190 L748,190" class="ln"/>
+  <path d="M1080,190 L1148,190" class="ln"/>
+
+  <!-- ONLINE band -->
+  <rect x="30" y="300" width="1540" height="570" rx="22" fill="#fffdf2" stroke="#efd98a" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="55" y="332" class="band">ONLINE · REAL TIME, DURING THE LECTURE</text>
+
+  <rect x="70" y="470" width="200" height="100" rx="16" class="yel"/>
+  <text x="170" y="512" class="t">Classroom</text>
+  <text x="170" y="538" class="t">camera / video</text>
+
+  <rect x="320" y="470" width="230" height="100" rx="16" class="yel"/>
+  <text x="435" y="512" class="t">Face detection</text>
+  <text x="435" y="538" class="s">OpenCV Haar cascade</text>
+
+  <rect x="610" y="370" width="250" height="100" rx="16" class="pink"/>
+  <text x="735" y="412" class="t">Emotion recognition</text>
+  <text x="735" y="438" class="s">trained CNN, per face</text>
+
+  <rect x="610" y="570" width="250" height="100" rx="16" class="pink"/>
+  <text x="735" y="612" class="t">Eye / gaze detection</text>
+  <text x="735" y="638" class="s">where the student looks</text>
+
+  <rect x="910" y="370" width="190" height="100" rx="16" class="peach"/>
+  <text x="1005" y="426" class="t">Emotional weight</text>
+
+  <rect x="910" y="570" width="190" height="100" rx="16" class="peach"/>
+  <text x="1005" y="626" class="t">Gaze weight</text>
+
+  <rect x="1150" y="470" width="190" height="100" rx="16" class="pink"/>
+  <text x="1245" y="512" class="t">Concentration</text>
+  <text x="1245" y="538" class="t">index</text>
+
+  <!-- engagement levels -->
+  <rect x="1380" y="380" width="170" height="280" rx="16" fill="#ffffff" stroke="#e89bbb" stroke-width="2"/>
+  <text x="1465" y="412" class="s" style="font-weight:600">Per student</text>
+  <rect x="1395" y="430" width="140" height="56" rx="28" fill="#ffc2da"/>
+  <text x="1465" y="464" class="s" style="fill:#2b1d24;font-weight:600">Very engaged</text>
+  <rect x="1395" y="502" width="140" height="56" rx="28" fill="#ffe89a"/>
+  <text x="1465" y="526" class="s" style="fill:#2b1d24;font-weight:600">Nominally</text>
+  <text x="1465" y="546" class="s" style="fill:#2b1d24;font-weight:600">engaged</text>
+  <rect x="1395" y="574" width="140" height="56" rx="28" fill="#f3e6ec"/>
+  <text x="1465" y="608" class="s" style="fill:#2b1d24;font-weight:600">Disengaged</text>
+
+  <!-- group level row -->
+  <rect x="860" y="730" width="490" height="100" rx="16" class="yel"/>
+  <text x="1105" y="770" class="t">Group engagement level per video segment</text>
+  <text x="1105" y="798" class="s">counts of each level over N frames · GEL = level with max count</text>
+
+  <rect x="320" y="730" width="470" height="100" rx="16" class="pink"/>
+  <text x="555" y="770" class="t">Live engagement graph + lecture score</text>
+  <text x="555" y="798" class="s">feedback &amp; recommendations for the teacher</text>
+
+  <!-- arrows online -->
+  <path d="M270,520 L318,520" class="ln"/>
+  <path d="M550,505 C580,505 580,420 608,420" class="ln"/>
+  <path d="M550,535 C580,535 580,620 608,620" class="ln"/>
+  <path d="M860,420 L908,420" class="ln"/>
+  <path d="M860,620 L908,620" class="ln"/>
+  <path d="M1100,420 C1125,420 1125,505 1148,505" class="ln"/>
+  <path d="M1100,620 C1125,620 1125,535 1148,535" class="ln"/>
+  <path d="M1340,520 L1378,520" class="ln"/>
+  <path d="M1465,660 L1465,780 L1352,780" class="ln"/>
+  <path d="M860,780 L792,780" class="ln"/>
+  <!-- trained model feeds emotion recognition -->
+  <path d="M1275,240 L1275,290 L735,290 L735,368" class="ln" stroke-dasharray="7 5"/>
+  <text x="1005" y="282" class="s" style="font-style:italic">model loaded at start-up</text>
+</svg>
