@@ -1,0 +1,7 @@
+tensorflow>=2.12
+opencv-python>=4.8
+numpy
+matplotlib
+seaborn
+scikit-learn
+jupyter
