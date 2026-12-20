@@ -1,0 +1,21 @@
+# Data and recordings (never commit classroom videos)
+data/
+*.mp4
+*.avi
+*.mov
+
+# Trained model files (large)
+*.h5
+*.keras
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
